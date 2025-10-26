@@ -1,0 +1,430 @@
+/*
+ * Versalles RP - Folha de Estilo Principal
+ * Autor: Mori Daichi (Desenvolvido por Gemini)
+ * Abordagem: Mobile-First
+ * Inspiração: Ordem Paranormal (Contraste) / Persona (Tipografia & UI)
+ */
+
+/* ---------------------------------- */
+/* 0. FONTES E VARIÁVEIS (ROOT)
+/* ---------------------------------- */
+
+/* NOTA: Substitua 'FonteTituloExtraBold' e 'FonteCorpoLimpa' 
+  pelos nomes das fontes que você colocará em /assets/fonts/
+*/
+/*
+@font-face {
+    font-family: 'FonteTituloExtraBold';
+    src: url('../fonts/sua-fonte-bold.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'FonteCorpoLimpa';
+    src: url('../fonts/sua-fonte-regular.woff2') format('woff2');
+}
+*/
+
+:root {
+    /* Cores (Baseado em Ordem/Persona) */
+    --cor-primaria-vermelho: #E60000;
+    --cor-fundo-preto: #121212;
+    --cor-fundo-secundario: #1A1A1A; /* Para cards e menus */
+    --cor-texto-principal: #FFFFFF;
+    --cor-texto-secundario: #b3b3b3;
+    --cor-borda: #333333;
+
+    /* Tipografia (Baseado em Persona) */
+    /* Substitua 'Impact' pela sua fonte customizada */
+    --fonte-titulos: 'Impact', 'Arial Black', sans-serif;
+    /* Substitua 'Arial' pela sua fonte customizada */
+    --fonte-corpo: 'Arial', 'Helvetica', sans-serif;
+
+    /* Layout */
+    --largura-sidebar: 240px;
+    --altura-nav-mobile: 60px;
+    --border-radius: 4px;
+    --transition-speed: 0.2s ease-in-out;
+}
+
+/* ---------------------------------- */
+/* 1. RESET E PADRÕES GLOBAIS
+/* ---------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--fonte-corpo);
+    background-color: var(--cor-fundo-preto);
+    color: var(--cor-texto-principal);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fonte-titulos);
+    color: var(--cor-texto-principal);
+    text-transform: uppercase; /* Estilo Persona */
+    letter-spacing: 0.5px;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; color: var(--cor-primaria-vermelho); }
+h3 { font-size: 1.25rem; }
+
+p {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--cor-primaria-vermelho);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--cor-texto-principal);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------------------------------- */
+/* 2. LAYOUT BASE (MOBILE-FIRST)
+/* ---------------------------------- */
+
+/* O .app-container é o wrapper principal no header.php */
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* O .main-content é aberto no header.php e fechado no footer.php */
+.main-content {
+    width: 100%;
+    padding: 20px;
+    
+    /* CRÍTICO: Adiciona espaço na parte inferior no mobile 
+       para a barra de navegação não sobrepor o conteúdo. */
+    padding-bottom: calc(var(--altura-nav-mobile) + 30px);
+}
+
+/* CRÍTICO: Esconde a navegação de desktop no mobile */
+.nav-desktop {
+    display: none;
+}
+
+/* ---------------------------------- */
+/* 3. COMPONENTES (MOBILE-FIRST)
+/* ---------------------------------- */
+
+/* ===== Página de Login (index.php) ===== */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+}
+
+.login-title {
+    font-size: 3.5rem;
+    color: var(--cor-primaria-vermelho);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+    font-family: var(--fonte-corpo);
+    color: var(--cor-texto-secundario);
+    font-size: 1.1rem;
+    text-transform: none; /* Subtítulo não é maiúsculo */
+    max-width: 400px;
+    margin-bottom: 2rem;
+}
+
+.login-notice {
+    color: var(--cor-texto-principal);
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.login-button {
+    font-family: var(--fonte-titulos);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    color: var(--cor-texto-principal);
+    background-color: var(--cor-primaria-vermelho);
+    border: none;
+    padding: 15px 30px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.login-button:hover {
+    background-color: #ff0000;
+    transform: scale(1.05);
+}
+
+.login-status-message {
+    margin-top: 1rem;
+    color: var(--cor-primaria-vermelho);
+}
+
+/* ===== Navegação Mobile (nav_mobile.php) ===== */
+.nav-mobile {
+    display: flex; /* Habilitado por padrão */
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--altura-nav-mobile);
+    background-color: var(--cor-fundo-secundario);
+    /* Borda vermelha no topo, estilo Ordem */
+    border-top: 2px solid var(--cor-primaria-vermelho);
+    z-index: 1000;
+}
+
+.nav-mobile-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--cor-texto-secundario);
+    height: 100%;
+    flex: 1; /* Distribui espaço igualmente */
+    font-size: 0.75rem;
+}
+
+/* Placeholder para ícones (serão adicionados em animations.css ou como SVG) */
+.nav-mobile-icon {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+}
+
+/* Cor de destaque para o link ativo (ou ação primária) */
+.nav-mobile-link.primary-action,
+.nav-mobile-link:hover {
+    color: var(--cor-texto-principal);
+}
+.nav-mobile-link.primary-action {
+    color: var(--cor-primaria-vermelho);
+}
+
+
+/* ===== Dashboard (home.php) ===== */
+.page-header {
+    border-bottom: 1px solid var(--cor-borda);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+.page-header .page-title {
+    color: var(--cor-texto-principal);
+    font-size: 2rem;
+}
+.page-header .page-subtitle {
+    color: var(--cor-texto-secundario);
+    font-size: 1rem;
+    text-transform: none;
+    margin-bottom: 0;
+}
+
+.dashboard-section {
+    margin-bottom: 2rem;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* Botão Primário (Genérico) */
+.btn-primary {
+    font-family: var(--fonte-titulos);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--cor-texto-principal);
+    background-color: var(--cor-primaria-vermelho);
+    border: none;
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+.btn-primary:hover {
+    background-color: #ff0000;
+}
+
+/* Grid de Cards (Mobile: 1 coluna) */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Stacks em 1 coluna por padrão */
+    gap: 20px;
+}
+
+.card-placeholder {
+    background-color: var(--cor-fundo-secundario);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+    color: var(--cor-texto-secundario);
+}
+
+/* ---------------------------------- */
+/* 4. DESKTOP ENHANCEMENT (Media Query)
+/* (min-width: 1024px)
+/* ---------------------------------- */
+
+@media (min-width: 1024px) {
+
+    /* --- 4.1 Layout Desktop --- */
+
+    /* CRÍTICO: Esconde a navegação mobile no desktop */
+    .nav-mobile {
+        display: none;
+    }
+
+    /* CRÍTICO: Habilita a Sidebar de Desktop */
+    .nav-desktop {
+        display: flex; /* Habilitado no desktop */
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: var(--largura-sidebar);
+        background-color: var(--cor-fundo-secundario);
+        border-right: 2px solid var(--cor-primaria-vermelho); /* Borda Ordem */
+        z-index: 1000;
+        padding: 20px;
+    }
+
+    /* CRÍTICO: Ajusta o container principal para ter uma grid (Sidebar + Conteúdo) */
+    .app-container {
+        display: grid;
+        grid-template-columns: var(--largura-sidebar) 1fr;
+    }
+
+    /* CRÍTICO: Ajusta o conteúdo principal */
+    .main-content {
+        grid-column: 2 / 3; /* Coloca o conteúdo na 2ª coluna da grid */
+        /* Reseta o padding-bottom do mobile e adiciona padding geral */
+        padding: 40px;
+        padding-bottom: 40px;
+    }
+
+    /* --- 4.2 Estilo Sidebar (nav_desktop.php) --- */
+
+    .nav-desktop-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .nav-desktop-logo {
+        font-family: var(--fonte-titulos);
+        font-size: 2rem;
+        color: var(--cor-primaria-vermelho);
+        letter-spacing: 1px;
+    }
+    .nav-desktop-logo:hover {
+        color: var(--cor-texto-principal);
+    }
+
+    .nav-desktop-menu {
+        list-style: none;
+        flex-grow: 1; /* Empurra o footer para baixo */
+    }
+
+    .nav-menu-item {
+        margin-bottom: 0.5rem;
+    }
+
+    .nav-menu-link {
+        display: block;
+        padding: 10px 15px;
+        font-family: var(--fonte-titulos);
+        font-size: 1.25rem; /* Tipografia Persona */
+        text-transform: uppercase;
+        color: var(--cor-texto-principal);
+        border-radius: var(--border-radius);
+    }
+    .nav-menu-link:hover,
+    .nav-menu-link.active { /* 'active' pode ser adicionado com JS/PHP */
+        background-color: var(--cor-primaria-vermelho);
+        color: var(--cor-texto-principal);
+    }
+
+    .nav-desktop-footer {
+        border-top: 1px solid var(--cor-borda);
+        padding-top: 1rem;
+    }
+
+    .user-profile-info {
+        padding: 10px;
+        margin-bottom: 0.5rem;
+    }
+    .username-label {
+        display: block;
+        font-family: var(--fonte-titulos);
+        font-size: 1.1rem;
+        color: var(--cor-texto-principal);
+    }
+    .user-role-label {
+        display: block;
+        font-size: 0.9rem;
+        color: var(--cor-texto-secundario);
+    }
+
+    .logout-link {
+        font-size: 1rem;
+        color: var(--cor-texto-secundario);
+    }
+    .logout-link:hover {
+        color: var(--cor-primaria-vermelho);
+        background-color: transparent;
+    }
+    
+    /* --- 4.3 Componentes (Desktop) --- */
+
+    /* Página de Login com fundos dinâmicos (Estilo Persona) */
+    .login-container {
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Placeholder para os "shapes" dinâmicos de Persona */
+    .login-container::before {
+        content: "???";
+        position: absolute;
+        top: 10%;
+        left: 10%;
+        font-family: var(--fonte-titulos);
+        font-size: 15rem;
+        color: var(--cor-primaria-vermelho);
+        opacity: 0.1;
+        transform: rotate(-15deg);
+        z-index: -1;
+    }
+
+    /* Grid do Dashboard (Desktop) */
+    .card-grid {
+        /* Layout de grid responsivo para os cards */
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+}
